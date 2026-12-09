@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Service | HomeFixJO</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header id="main-header">
+    <div class="logo">HomeFix<span>JO</span></div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html" >Home</a></li>
+        <li><a href="services.html" >Services</a></li>
+        <li><a href="profile.html" >Providers</a></li>
+        <li><a href="booking.html" class="active">Book Now</a></li>
+        <li><a href="dashboard.html" >Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="booking-form-section">
+      <h1>Schedule a Home Service</h1>
+      <p>Complete the form below to calculate your instant price estimate and submit your appointment request.</p>
+
+      <form id="bookingForm" novalidate>
+        <div class="form-group">
+          <label for="fullName">Full Name *</label>
+          <input type="text" id="fullName" name="fullName" class="form-control" placeholder="e.g., Yousef Osama Aldaqqa" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input type="text" id="phone" name="phone" class="form-control" placeholder="e.g., 0790000000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="serviceType">Select Service Category *</label>
+          <select id="serviceType" name="serviceType" class="form-control">
+            <option value="15">Plumbing &amp; Water Systems (15 JOD / hr)</option>
+            <option value="18">Electrical Diagnostics &amp; Wiring (18 JOD / hr)</option>
+            <option value="12">Residential Deep Cleaning (12 JOD / hr)</option>
+            <option value="14">General Maintenance &amp; AC (14 JOD / hr)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="hours">Estimated Duration (Hours) *</label>
+          <input type="number" id="hours" name="hours" class="form-control" value="2" min="1" max="12" required>
+        </div>
+
+        <div class="form-group">
+          <label>Service Priority (Radio Buttons):</label>
+          <div class="inline-options">
+            <label><input type="radio" name="urgency" value="standard" checked onclick="calculateEstimate()"> Standard Scheduled Visit (0 JOD)</label>
+            <label><input type="radio" name="urgency" value="urgent" onclick="calculateEstimate()"> Same-Day Emergency Dispatch (+10 JOD)</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Optional Add-On Supplies (Checkboxes):</label>
+          <div class="inline-options">
+            <label><input type="checkbox" class="addon-checkbox" value="5" onchange="calculateEstimate()"> Eco Sanitization Kit (+5 JOD)</label>
+            <label><input type="checkbox" class="addon-checkbox" value="8" onchange="calculateEstimate()"> Replacement Seals &amp; Fittings (+8 JOD)</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="serviceDate">Preferred Appointment Date *</label>
+          <input type="date" id="serviceDate" name="serviceDate" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Street Address &amp; Neighborhood *</label>
+          <input type="text" id="address" name="address" class="form-control" placeholder="e.g., Al-Nasr, Amman, Building 14" required>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Problem Description &amp; Notes (Textarea)</label>
+          <textarea id="notes" name="notes" rows="4" class="form-control" placeholder="Describe the issue or specific tools needed..."></textarea>
+        </div>
+
+        <div id="estimate-box">Estimated Total: 30.00 JOD</div>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <button type="button" id="calcBtn" class="btn btn-primary">Recalculate Estimate</button>
+          <button type="submit" class="btn btn-cta">Confirm Booking Request</button>
+        </div>
+
+        <div id="form-feedback"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer id="main-footer">
+    <p><strong>Home Services Booking Platform</strong> &mdash; Connecting Homeowners with Trusted Local Specialists in Amman</p>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html#pricing-table">Pricing Guide</a></li>
+      <li><a href="booking.html">Request a Service</a></li>
+      <li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener">WCAG Accessibility Standards (External)</a></li>
+    </ul>
+    <p>&copy; 2026 Yousef Osama Aldaqqa (202421190) | Al-Zaytoonah University of Jordan</p>
+  </footer>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard | HomeFixJO</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header id="main-header">
+    <div class="logo">HomeFix<span>JO</span></div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html" >Home</a></li>
+        <li><a href="services.html" >Services</a></li>
+        <li><a href="profile.html" >Providers</a></li>
+        <li><a href="booking.html" >Book Now</a></li>
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Customer Dashboard</h1>
+    <p>Welcome back, <strong>Yousef Osama Aldaqqa</strong>. Track your active service appointments and recent booking history below.</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Active Bookings</h3>
+        <p style="font-size: 1.8rem; font-weight: 700; color: #3498db;">2</p>
+        <p>Scheduled visits confirmed for this week.</p>
+      </div>
+      <div class="card">
+        <h3>Completed Jobs</h3>
+        <p style="font-size: 1.8rem; font-weight: 700; color: #2ecc71;">5</p>
+        <p>All past services rated and closed.</p>
+      </div>
+      <div class="card">
+        <h3>Saved Address</h3>
+        <p><strong>Amman, Jordan</strong></p>
+        <p>Primary residential service location.</p>
+      </div>
+    </div>
+
+    <section style="margin-top: 32px;">
+      <h2>Appointment History &amp; Status</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Service Category</th>
+            <th>Assigned Specialist</th>
+            <th>Scheduled Date</th>
+            <th>Total Cost</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#HF-1042</td>
+            <td>Plumbing &amp; Water Systems</td>
+            <td>Ahmad Mansour</td>
+            <td>2026-12-16</td>
+            <td>30.00 JOD</td>
+            <td><span class="badge">Confirmed</span></td>
+          </tr>
+          <tr>
+            <td>#HF-1039</td>
+            <td>Electrical Diagnostics</td>
+            <td>Tareq Al-Khatib</td>
+            <td>2026-12-18</td>
+            <td>36.00 JOD</td>
+            <td><span class="badge">Scheduled</span></td>
+          </tr>
+          <tr>
+            <td>#HF-1015</td>
+            <td>Residential Deep Cleaning</td>
+            <td>Rania Haddad</td>
+            <td>2026-11-28</td>
+            <td>29.00 JOD</td>
+            <td>Completed</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><a href="booking.html" class="btn btn-cta">Schedule Another Service</a></p>
+    </section>
+  </main>
+
+  <footer id="main-footer">
+    <p><strong>Home Services Booking Platform</strong> &mdash; Connecting Homeowners with Trusted Local Specialists in Amman</p>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html#pricing-table">Pricing Guide</a></li>
+      <li><a href="booking.html">Request a Service</a></li>
+      <li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener">WCAG Accessibility Standards (External)</a></li>
+    </ul>
+    <p>&copy; 2026 Yousef Osama Aldaqqa (202421190) | Al-Zaytoonah University of Jordan</p>
+  </footer>
+</body>
+</html>
