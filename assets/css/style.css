@@ -372,8 +372,9 @@ tr:hover {
     font-size: 1.75rem;
   }
 }
+
 /* Improvement 1 (Based on Peer Feedback from Dawood Al-Anani): Clear Button-Style Navigation Links */
-nav a {
+#main-header nav a {
   background-color: #ffffff;
   color: #0d6efd;
   border: 2px solid #0d6efd;
@@ -383,7 +384,7 @@ nav a {
   text-decoration: none;
 }
 
-nav a:hover {
+#main-header nav a:hover {
   background-color: #0d6efd;
   color: #ffffff;
 }
