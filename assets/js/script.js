@@ -45,13 +45,17 @@ function calculateEstimate() {
     return 0;
   }
 
-  let totalCost = (hourlyRate * hours) + addonsTotal;
+  let totalCost = hourlyRate * hours + addonsTotal;
 
   if (isUrgent) {
     totalCost = totalCost + 10; // +10 JOD same-day emergency fee
   }
 
-  estimateBox.textContent = "Estimated Total: " + totalCost.toFixed(2) + " JOD" + (isUrgent ? " (Includes 10 JOD Urgent Fee)" : "");
+  estimateBox.textContent =
+    "Estimated Total: " +
+    totalCost.toFixed(2) +
+    " JOD" +
+    (isUrgent ? " (Includes 10 JOD Urgent Fee)" : "");
   return totalCost;
 }
 
@@ -71,7 +75,7 @@ function validateBookingForm(event) {
     { label: "Full Name", value: fullName },
     { label: "Phone Number", value: phone },
     { label: "Preferred Date", value: serviceDate },
-    { label: "Street Address", value: address }
+    { label: "Street Address", value: address },
   ];
 
   let missingField = "";
@@ -87,17 +91,39 @@ function validateBookingForm(event) {
   // if/else decision for validation feedback
   if (missingField !== "") {
     feedbackBox.className = "msg-error";
-    feedbackBox.textContent = "Validation Error: Please complete the required field (" + missingField + ").";
+    feedbackBox.textContent =
+      "Validation Error: Please complete the required field (" +
+      missingField +
+      ").";
+    return false;
+  } else if (phone.length < 10) {
+    // Improvement 2 (Based on Testing & Peer Feedback): Validate 10-digit phone number
+    feedbackBox.className = "msg-error";
+    feedbackBox.textContent =
+      "Validation Error: Please enter a valid 10-digit phone number.";
     return false;
   } else if (hours < 1 || hours > 12) {
     feedbackBox.className = "msg-error";
-    feedbackBox.textContent = "Validation Error: Duration must be between 1 and 12 hours.";
+    feedbackBox.textContent =
+      "Validation Error: Duration must be between 1 and 12 hours.";
     return false;
   } else {
     const finalPrice = calculateEstimate();
-    const serviceText = document.getElementById("serviceType").options[document.getElementById("serviceType").selectedIndex].text;
+    const serviceText =
+      document.getElementById("serviceType").options[
+        document.getElementById("serviceType").selectedIndex
+      ].text;
     feedbackBox.className = "msg-success";
-    feedbackBox.textContent = "Booking Confirmed for " + fullName + "! Service: " + serviceText + " on " + serviceDate + ". Total Estimate: " + finalPrice.toFixed(2) + " JOD.";
+    feedbackBox.textContent =
+      "Booking Confirmed for " +
+      fullName +
+      "! Service: " +
+      serviceText +
+      " on " +
+      serviceDate +
+      ". Total Estimate: " +
+      finalPrice.toFixed(2) +
+      " JOD.";
     return true;
   }
 }
@@ -105,7 +131,10 @@ function validateBookingForm(event) {
 // Function 3: Handle homepage search bar submission
 function handleHomeSearch(event) {
   event.preventDefault();
-  const query = document.getElementById("homeSearchInput").value.trim().toLowerCase();
+  const query = document
+    .getElementById("homeSearchInput")
+    .value.trim()
+    .toLowerCase();
 
   if (query.includes("plumb")) {
     window.location.href = "services.html#plumbing";
@@ -130,8 +159,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Recalculate dynamically when inputs change
-    document.getElementById("serviceType").addEventListener("change", calculateEstimate);
-    document.getElementById("hours").addEventListener("input", calculateEstimate);
+    document
+      .getElementById("serviceType")
+      .addEventListener("change", calculateEstimate);
+    document
+      .getElementById("hours")
+      .addEventListener("input", calculateEstimate);
     calculateEstimate();
   }
 
